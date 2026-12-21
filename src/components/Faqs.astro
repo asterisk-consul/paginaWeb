@@ -14,8 +14,8 @@ interface Props {
 const { title, subtitle, mobileTitle, items } = Astro.props;
 ---
 
-<sy-faqs class="block overflow-hidden my-32 relative">
-  <div class="container mx-auto px-6 flex flex-col items-center relative z-10">
+<sy-faqs class="block overflow-hidden my-16 relative">
+  <div class="page-shell flex flex-col items-center relative z-10">
 
     <!-- Header -->
     <div class="text-center mb-12">
@@ -28,7 +28,7 @@ const { title, subtitle, mobileTitle, items } = Astro.props;
       </h2>
 
       <p
-        class="text-lg text-foreground/70 max-w-xl mx-auto"
+        class="text-lg text-foreground/70 max-w-2xl mx-auto"
         data-sy-reveal="lines"
       >
         {subtitle}
@@ -36,7 +36,7 @@ const { title, subtitle, mobileTitle, items } = Astro.props;
     </div>
 
     <!-- FAQs -->
-    <div class="w-full max-w-xl flex flex-col">
+    <div class="w-full max-w-3xl flex flex-col">
       {
         items.map((item, i) => (
           <div

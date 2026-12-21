@@ -25,7 +25,7 @@ const { title, subtitle, items } = Astro.props;
 ---
 
 <section class="relative py-20">
-  <div class="container mx-auto px-6">
+  <div class="page-shell">
     <!-- Título -->
     <h2
       class="
@@ -33,8 +33,9 @@ const { title, subtitle, items } = Astro.props;
         uppercase
         font-family-tight
         font-regular
-        text-4xl md:text-5xl
+        text-3xl sm:text-4xl md:text-5xl
         tracking-tighter
+        break-words
         mb-2
       "
     >
@@ -56,11 +57,11 @@ const { title, subtitle, items } = Astro.props;
     <!-- Planes -->
     <div
       class="
-        flex
-        flex-col
-        md:flex-row
+        grid
+        grid-cols-1
+        sm:grid-cols-2
+        xl:grid-cols-4
         gap-8
-        justify-center
         items-stretch
       "
       id="pricing-plans"
@@ -72,7 +73,6 @@ const { title, subtitle, items } = Astro.props;
               pricing-card
               relative
               rounded-2xl
-              max-w-sm
               w-full
               cursor-pointer
               transition-all

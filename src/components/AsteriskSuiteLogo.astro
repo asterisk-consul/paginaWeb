@@ -1,0 +1,20 @@
+---
+interface Props {
+  theme?: 'auto' | 'light' | 'dark';
+  class?: string;
+}
+const { theme = 'auto', class: className } = Astro.props;
+---
+<span class:list={['suite-logo', className]} data-logo-theme={theme}>
+  <img class="suite-logo-light" src="/branding/logo-light.svg" alt="AsteriskSuite" width="560" height="621" />
+  <img class="suite-logo-dark" src="/branding/logo-dark.svg" alt="AsteriskSuite" width="560" height="621" />
+</span>
+<style>
+  .suite-logo { display: inline-block; width: 10rem; max-width: 100%; }
+  img { display: block; width: 100%; height: auto; }
+  .suite-logo-dark { display: none; }
+  [data-logo-theme='dark'] .suite-logo-light { display: none; }
+  [data-logo-theme='dark'] .suite-logo-dark { display: block; }
+  :global([data-theme='dark']) [data-logo-theme='auto'] .suite-logo-light { display: none; }
+  :global([data-theme='dark']) [data-logo-theme='auto'] .suite-logo-dark { display: block; }
+</style>

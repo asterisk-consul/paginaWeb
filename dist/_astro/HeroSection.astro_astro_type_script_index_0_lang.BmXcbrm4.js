@@ -1,0 +1,1 @@
+import{A as n}from"./aos.B8m2xesu.js";import{a as t}from"./index.es.BDmuh4YN.js";n.init({duration:800,once:!0,offset:100});const e=document.querySelector("#cta-btn");e&&(e.addEventListener("mouseenter",()=>t(e,{scale:1.05},{duration:.3})),e.addEventListener("mouseleave",()=>t(e,{scale:1},{duration:.3})));

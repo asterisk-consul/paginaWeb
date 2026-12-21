@@ -5,16 +5,18 @@ import Menu from "../icons/Menu.astro";
 import X from "../icons/XCerrar.astro";
 import LogoAsterisk from "../LogoAsteris.astro";
 const navLinks = [
+  { to: "/#metodologia", text: "Metodología" },
+  { to: "/#asterisksuite", text: "AsteriskSuite" },
+  { to: "/service", text: "Servicios" },
   { to: "/about", text: "Nosotros" },
   { to: "/blog/", text: "Blog" },
-  { to: "/service", text: "Servicios" },
 ];
 ---
 
 <header
   class="bg-card/80 backdrop-blur-sm sticky top-0 z-40 border-b transition-colors h-14 md:h-16"
 >
-  <nav class="container mx-auto px-10 py-3.5 flex justify-between items-center">
+  <nav class="page-shell py-3.5 flex justify-between items-center">
     <!-- LOGO -->
     <a href="/" class="group flex items-center space-x-2">
       <div
@@ -67,12 +69,12 @@ const navLinks = [
     </div>
     <!-- MOBILE MENU BUTTON -->
     <div class="md:hidden flex items-center gap-2">
-      <button id="mobile-theme-toggle">
+      <button id="mobile-theme-toggle" aria-label="Cambiar tema">
         <span class="mobile-sun block"><Sun class="w-5 h-5" /></span>
         <span class="mobile-moon hidden"><Moon class="w-5 h-5" /></span>
       </button>
 
-      <button id="menu-toggle" class="text-foreground">
+      <button id="menu-toggle" class="text-foreground" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
         <span id="menu-icon" class="block">
           <Menu class="w-6 h-6" />
         </span>
@@ -181,6 +183,8 @@ const navLinks = [
 
       menuBtn?.addEventListener("click", () => {
         const isHidden = mobileMenu?.classList.toggle("hidden");
+        menuBtn.setAttribute("aria-expanded", String(!isHidden));
+        menuBtn.setAttribute("aria-label", isHidden ? "Abrir menú" : "Cerrar menú");
         menuIcon?.classList.toggle("hidden", !isHidden);
         menuIcon?.classList.toggle("block", isHidden);
         closeIcon?.classList.toggle("hidden", isHidden);
@@ -188,6 +192,16 @@ const navLinks = [
       });
 
       // Escuchar cambios del sistema
+      mobileMenu?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          menuBtn?.setAttribute("aria-expanded", "false");
+          menuBtn?.setAttribute("aria-label", "Abrir menú");
+          menuIcon?.classList.replace("hidden", "block");
+          closeIcon?.classList.replace("block", "hidden");
+        });
+      });
+
       window
         .matchMedia("(prefers-color-scheme: dark)")
         .addEventListener("change", (e) => {

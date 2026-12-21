@@ -1,0 +1,39 @@
+---
+const benefits = ["Ventas y compras conectadas", "Tesorería y stock bajo control", "Reportes para decidir"];
+---
+
+<section id="asterisksuite" class="suite-overview">
+  <div class="page-shell suite-grid">
+    <div>
+      <p class="eyebrow">AsteriskSuite · Nuestro sistema de gestión</p>
+      <h2>Tu administración,<br /><span>en un solo lugar.</span></h2>
+      <p class="intro">Conectá las áreas de tu empresa y trabajá con la misma información.</p>
+      <ul>{benefits.map((benefit) => <li>{benefit}</li>)}</ul>
+      <a class="suite-cta" href="https://wa.me/5493534746217">Conversemos sobre tu gestión <span aria-hidden="true">→</span></a>
+      <p class="scope">Alcance según implementación · Documentación en estado alpha.</p>
+      <a class="docs" href="https://docs.asterisksuite.cloud/procesos/" target="_blank" rel="noopener noreferrer">Consultar funcionalidades documentadas →</a>
+    </div>
+    <figure>
+      <img src="/branding/asterisksuite-login.png" alt="Pantalla de inicio de sesión de AsteriskSuite" width="1782" height="867" loading="lazy" />
+      <figcaption>Así ingresás a AsteriskSuite.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .suite-overview { padding-block: clamp(3rem, 5vw, 5rem); background: #070a12; color: #f9fafb; scroll-margin-top: 5rem; }
+  .suite-grid { display: grid; gap: 2rem; align-items: center; }
+  .eyebrow { margin: 0 0 1rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: #93c5fd; }
+  h2 { margin: 0 0 1rem; color: #f9fafb; font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.035em; }
+  h2 span { color: #93c5fd; }
+  .intro { max-width: 30rem; line-height: 1.65; color: #cbd5e1; }
+  ul { display: grid; gap: 0.6rem; list-style: none; padding: 0; margin: 1.5rem 0; }
+  li::before { content: "✓"; margin-right: 0.65rem; color: #93c5fd; }
+  .suite-cta { display: inline-flex; gap: 0.5rem; flex-wrap: wrap; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3rem; }
+  .scope { color: #9ca3af; font-size: 0.75rem; margin: 1.25rem 0 0.5rem; }
+  .docs { color: #9ca3af; font-size: 0.75rem; }
+  figure { margin: 0; overflow: hidden; border: 1px solid #263244; border-radius: 1rem; }
+  img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 0.75rem 1rem; color: #9ca3af; font-size: 0.75rem; border-top: 1px solid #263244; }
+  @media (min-width: 1024px) { .suite-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem; } }
+</style>

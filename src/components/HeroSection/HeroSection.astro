@@ -3,52 +3,57 @@ import ArrowRight from "../icons/ArrowRight.astro";
 import "aos/dist/aos.css";
 ---
 
-<section class="py-6 md:py-12">
-  <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+<section class="py-8 md:py-16">
+  <div class="page-shell grid md:grid-cols-2 gap-12 items-center">
     <!-- Texto principal -->
     <div class="text-center md:text-left">
-      <h1
-        class="font-family-tight font-regular text-6xl md:text-8xl tracking-tighter text-balance mb-4"
+      <p
+        class="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-5"
         data-aos="fade-up"
       >
-        Digitaliza y Optimiza
-        <span
-          class="bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent italic pr-8"
-        >
-          tus Procesos
-        </span>
+        Procesos · Automatización · Gestión
+      </p>
+      <h1
+        class="font-family-tight font-regular text-5xl md:text-7xl tracking-tighter text-balance mb-5"
+        data-aos="fade-up"
+      >
+        Menos tareas manuales.
+        <span class="text-primary italic pr-3">Más control.</span>
       </h1>
 
       <p
-        class="text-xl md:text-2xl text-foreground/80 mb-8"
+        class="text-lg md:text-xl text-foreground/80 mb-8 max-w-xl md:mx-0 mx-auto"
         data-aos="fade-up"
         data-aos-delay="200"
       >
-        Transformamos tus operaciones manuales en flujos de trabajo digitales,
-        dándote el control y los datos para tomar decisiones estratégicas.
+        Ordenamos tus procesos administrativos, automatizamos tareas y
+        convertimos tus datos en información para decidir.
       </p>
 
       <!-- Botón interactivo -->
       <a
         id="cta-btn"
-        href="#servicios"
-        class="inline-flex items-center gap-2 bg-gradient-to-r from-secondary to-primary text-foreground font-bold py-3 px-8 rounded-lg text-lg shadow-md transition-all duration-300"
+        href="https://wa.me/5493534746217"
+        class="inline-flex items-center gap-2 bg-primary text-primary-foreground font-semibold py-3 px-8 rounded-lg text-base transition-all duration-300"
         data-aos="fade-up"
         data-aos-delay="400"
       >
-        Descubre Cómo
+        Hablemos de tu empresa
         <ArrowRight class="w-5 h-5" />
       </a>
+      <a class="hero-secondary" href="#metodologia">Cómo lo hacemos <span aria-hidden="true">↓</span></a>
     </div>
 
-    <!-- Imagen ilustrativa -->
-    <div class="hidden md:block" data-aos="zoom-in" data-aos-delay="300">
-      <img
-        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
-        alt="Dashboard con gráficos y analíticas de negocio"
-        class="rounded-2xl shadow-2xl shadow-brand-secondary/20 object-cover w-full h-full"
-        loading="lazy"
-      />
+    <!-- Beneficios de la propuesta -->
+    <div>
+      <div class="brand-panel">
+        <p class="brand-kicker">QUÉ CAMBIA EN TU DÍA A DÍA</p>
+        <ul class="benefits">
+          <li><span>01</span><div><strong>Menos carga duplicada</strong><p>Información compartida entre herramientas.</p></div></li>
+          <li><span>02</span><div><strong>Menos tareas repetitivas</strong><p>Automatizaciones sobre acciones habilitadas.</p></div></li>
+          <li><span>03</span><div><strong>Más visibilidad</strong><p>Indicadores definidos a partir de tu operación.</p></div></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -78,11 +83,63 @@ import "aos/dist/aos.css";
 </script>
 
 <style>
+  .hero-secondary { display: block; margin-top: 1rem; font-size: 0.875rem; color: hsl(var(--muted-foreground)); }
+  .benefits { display: grid; gap: 1.5rem; padding: 0; margin: 0; list-style: none; }
+  .benefits li { display: flex; gap: 1rem; align-items: baseline; }
+  .benefits li > span { color: #93c5fd; font-size: 0.75rem; }
+  .benefits strong { color: #fff; font-size: 1.125rem; }
+  .benefits p { margin: 0.3rem 0 0; color: #cbd5e1; font-size: 0.875rem; line-height: 1.6; }
   section {
     overflow: hidden;
   }
 
   #cta-btn:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.24);
+  }
+
+  .brand-panel {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+    padding: clamp(1.75rem, 3vw, 2.75rem);
+    border: 1px solid rgba(191, 219, 254, 0.16);
+    border-radius: 1rem;
+    background:
+      radial-gradient(24rem 14rem at 85% -10%, rgba(37, 99, 235, 0.35), transparent 65%),
+      #0b1220;
+    color: #e5e7eb;
+  }
+
+  .brand-kicker {
+    margin: 0;
+    color: #93c5fd;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+
+  .brand-logo {
+    width: 10rem;
+    max-width: 100%;
+  }
+
+  .brand-text {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .brand-link {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    padding-bottom: 0.15rem;
+  }
+
+  .brand-link:hover {
+    border-color: #ffffff;
   }
 </style>

@@ -1,0 +1,41 @@
+---
+interface Props {
+  capture?: {
+    src: string;
+    alt: string;
+    caption: string;
+    sourceUrl: string;
+    width: number;
+    height: number;
+  };
+}
+// Incorporar únicamente capturas auténticas revisadas y sin datos de clientes.
+const { capture } = Astro.props;
+---
+
+<figure class="suite-preview">
+  {capture ? (
+    <>
+      <img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading="lazy" />
+      <figcaption>{capture.caption} · <a href={capture.sourceUrl}>Ver fuente</a></figcaption>
+    </>
+  ) : (
+    <div class="preview-placeholder">
+      <span class="preview-label">CONOCÉ EL PRODUCTO</span>
+      <p>Los procesos, en detalle.</p>
+      <span>Consultá las guías de AsteriskSuite. Las capturas del sistema se incorporarán cuando estén verificadas para su publicación.</span>
+      <a href="https://docs.asterisksuite.cloud/">Ver documentación <span aria-hidden="true">↗</span></a>
+    </div>
+  )}
+</figure>
+
+<style>
+  .suite-preview { margin: 2rem 0 0; border: 1px dashed var(--commercial-border); border-radius: 8px; overflow: hidden; }
+  img { width: 100%; height: auto; }
+  figcaption, .preview-placeholder { padding: 2rem; }
+  .preview-placeholder { display: grid; gap: .8rem; }
+  .preview-label { font-size: .7rem; font-weight: 700; letter-spacing: .14em; color: var(--commercial-accent); }
+  .preview-placeholder p { font-size: 1.4rem; font-weight: 600; color: var(--commercial-ink); }
+  .preview-placeholder > span:not(.preview-label), figcaption { color: var(--commercial-muted); line-height: 1.7; }
+  a { color: var(--commercial-accent); text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+</style>

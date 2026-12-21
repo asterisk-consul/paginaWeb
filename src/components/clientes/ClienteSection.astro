@@ -9,15 +9,18 @@ const clients = [
   { name: "GM Muebles", logo: GM, url: "#" },
   { name: "Praba", logo: Praba, url: "#" },
   { name: "Aloña", logo: Alona, url: "#" },
+  { name: "Disma", logo: "/clientes/disma.png", url: "#", width: 140 },
+  { name: "Sillas Hoteleras", logo: "/clientes/sillas-hoteleras.png", url: "#", width: 140 },
+  { name: "DYFMA", logo: "/clientes/dyfma.png", url: "#", width: 120 },
 ];
 ---
 
-<div class="py-16 bg-dark-bg overflow-hidden">
-  <div class="container mx-auto px-6">
+<div class="py-8 bg-dark-bg overflow-hidden">
+  <div class="page-shell">
     <h3
-      class="text-center text-foreground text-3xl md:text-4xl font-light font-family-tight uppercase tracking-wider mb-10"
+      class="text-center text-muted-foreground text-sm font-medium uppercase tracking-wider mb-6"
     >
-      Con la confianza de empresas innovadoras
+      Empresas que confían en nosotros
     </h3>
 
     <div class="relative w-full overflow-hidden">
@@ -27,14 +30,14 @@ const clients = [
             <a
               href={client.url}
               class="logo-item flex justify-center items-center flex-shrink-0"
-              style="width: 100px;"
+              style={`width: ${client.width ?? 100}px;`}
               title={client.name}
             >
               {typeof client.logo === "string" ? (
                 <img
                   src={client.logo}
                   alt={client.name}
-                  class="h-8 w-auto opacity-60 hover:opacity-100 transition-opacity"
+                  class="h-auto w-full max-h-16 object-contain"
                   loading="lazy"
                 />
               ) : (
@@ -55,9 +58,12 @@ const clients = [
   if (track instanceof HTMLElement) {
     const logoItems = Array.from(track.children);
 
-    // Calcular ancho total de un set de logos (150px + 100px gap) * cantidad
-    const itemWidth = 100 + 100; // width + gap
-    const totalWidth = itemWidth * logoItems.length;
+    // Calcular ancho total de un set de logos (ancho de cada logo + gap)
+    const gap = 100;
+    const totalWidth = logoItems.reduce(
+      (sum, item) => sum + item.getBoundingClientRect().width + gap,
+      0,
+    );
 
     // Clonar logos suficientes veces para llenar el viewport + extra
     const clonesNeeded = Math.ceil(window.innerWidth / totalWidth) + 2;

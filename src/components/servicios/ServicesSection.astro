@@ -8,8 +8,8 @@ import CardServices from "./CardServices.astro";
   <div class="max-w-7xl mx-auto px-6">
     <!-- HERO -->
     <HeroPaginas
-      title="Consultoría digital para acompañar el crecimiento de tu empresa"
-      text="Implementamos, desarrollamos e integramos soluciones tecnológicas según la necesidad real de tu negocio."
+      title="Ordenamos tu empresa y conectamos su tecnología."
+      text="Consultoría, sistemas y automatización para simplificar el trabajo de tu equipo."
     />
     <!-- SERVICES GRID -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -20,6 +20,7 @@ import CardServices from "./CardServices.astro";
             description={service.description}
             items={service.items}
             Icon={service.icon}
+            link={service.link}
           />
         ))
       }
@@ -33,13 +34,13 @@ import CardServices from "./CardServices.astro";
                     tracking-tight
                     mb-6"
       >
-        ¿Necesitás mejorar o integrar tus sistemas?
+        ¿Qué necesita tu empresa para avanzar?
       </h3>
       <a
         href="https://wa.me/5493534746217"
         class="inline-block mt-4 px-8 py-3 rounded-xl bg-primary btn btn-primary text-xl font-medium transition hover:scale-105"
       >
-        Contanos de tu proyecto
+        Hablemos de tu empresa
       </a>
     </div>
   </div>

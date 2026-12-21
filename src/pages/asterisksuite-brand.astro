@@ -1,0 +1,46 @@
+---
+import AsteriskSuiteLogo from '../components/AsteriskSuiteLogo.astro';
+import '../styles/asterisksuite.css';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <title>Identidad visual | AsteriskSuite</title>
+  </head>
+  <body>
+    <main>
+      {[ 'light', 'dark' ].map((theme) => (
+        <section class="asterisksuite" data-theme={theme} aria-label={`Tema ${theme === 'light' ? 'claro' : 'oscuro'}`}>
+          <div class="container">
+            <AsteriskSuiteLogo />
+            <h1>El estilo de AsteriskSuite</h1>
+            <p class="suite-muted">Logos, colores, tipografías y componentes para la web.</p>
+            <div class="palette" aria-label="Paleta de marca">
+              {['#00DC82', '#00C16A', '#00A155', '#007F45', '#f97316', '#22d3ee', '#a78bfa'].map(color => (
+                <div><span class="swatch" style={`background:${color}`}></span><code>{color}</code></div>
+              ))}
+            </div>
+            <div class="suite-card suite-glass suite-gradient-border suite-reveal">
+              <h2>Una identidad compartida</h2>
+              <p class="suite-muted">Public Sans para lectura y Outfit para títulos. Tarjetas translúcidas y bordes degradados.</p>
+              <a class="suite-button" href="/branding/logo-light.svg" download>Descargar logo claro</a>
+              <a class="suite-button suite-button-secondary" href="/branding/logo-dark.svg" download>Descargar logo oscuro</a>
+            </div>
+          </div>
+        </section>
+      ))}
+    </main>
+  </body>
+</html>
+<style>
+  :global(body) { margin: 0; }
+  section { padding: 4rem 1.25rem; }
+  .container { max-width: 64rem; margin: auto; }
+  h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+  .palette { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0; }
+  .swatch { display: block; width: 6rem; height: 4rem; border-radius: .75rem; margin-bottom: .5rem; }
+  .suite-button { margin: .5rem .5rem .5rem 0; }
+</style>

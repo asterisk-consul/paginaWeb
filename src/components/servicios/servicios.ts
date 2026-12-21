@@ -19,16 +19,20 @@ export const services = [
     icon: Compass,
   },
   {
-    title: "Soluciones sobre Flow",
+    title: "Consultoría y gestión empresarial",
     description:
-      "Soporte, implementación y acompañamiento funcional sobre el sistema Flow.",
+      "Junto a Simpla Gestión, te ayudamos a ordenar tu empresa y planificar su crecimiento.",
     items: [
-      "Soporte funcional y técnico",
-      "Administración de datos",
-      "Reportes y visualización",
-      "Gestión de requerimientos",
+      "Consultoría organizacional y planificación estratégica",
+      "Finanzas, costos y rentabilidad",
+      "Gestión impositiva y contable",
+      "Comercio internacional y trámites empresariales",
     ],
     icon: Workflow,
+    link: {
+      href: "https://simplagestion.com.ar/",
+      label: "Conocé los servicios de Simpla Gestión",
+    },
   },
   {
     title: "Sistemas de Gestión",

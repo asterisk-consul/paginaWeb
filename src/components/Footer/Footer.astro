@@ -7,8 +7,8 @@ import FooterRedesSociales from "./FooterRedesSociales.astro";
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-card">
-  <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
+<footer id="contacto" class="bg-card scroll-mt-24">
+  <div class="page-shell py-6 lg:py-8">
     <div class="md:flex md:justify-between">
       <FooterLogo />
       <FooterLinks />
@@ -18,7 +18,7 @@ const currentYear = new Date().getFullYear();
       <span class="text-sm font-family-sans text-foreground sm:text-center"
         >© {currentYear}
         <a href="https://asteriskconsultora.com/" class="hover:underline"
-          >Asterisk</a
+          >Asterisk Consultora</a
         >. Todos los derechos reservados.
       </span>
       <FooterRedesSociales />

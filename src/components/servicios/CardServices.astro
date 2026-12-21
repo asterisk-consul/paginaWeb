@@ -4,9 +4,10 @@ interface Props {
   description: string;
   items: string[];
   Icon: any;
+  link?: { href: string; label: string };
 }
 
-const { title, description, items, Icon } = Astro.props;
+const { title, description, items, Icon, link } = Astro.props;
 ---
 
 <div
@@ -35,6 +36,16 @@ const { title, description, items, Icon } = Astro.props;
         ))
       }
     </ul>
+    {link && (
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-6 text-sm font-semibold text-primary underline underline-offset-4"
+      >
+        {link.label} <span aria-hidden="true">→</span>
+      </a>
+    )}
   </div>
 </div>
 

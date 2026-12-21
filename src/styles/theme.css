@@ -43,8 +43,8 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    /* Naranja principal como primary */
-    --primary: 14 100% 46%;
+    /* Azul de marca, alineado con el símbolo de Asterisk */
+    --primary: 221 83% 53%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 210 40% 96.1%;
@@ -61,12 +61,12 @@
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 14 100% 46%;
+    --ring: 221 83% 53%;
 
     --gradient-1: 238 238 238;
     --gradient-2: 214 214 214;
-    --gradient-3: 244 124 44;
-    --gradient-4: 253 228 210;
+    --gradient-3: 37 99 235;
+    --gradient-4: 191 219 254;
 }
 
 /* ===== TEMA DARK ===== */
@@ -78,8 +78,8 @@
     --popover: 222 47% 8%;
     --popover-foreground: 210 40% 98%;
 
-    /* Naranja principal como primary */
-    --primary: 14 100% 46%;
+    /* Azul de marca, alineado con el símbolo de Asterisk */
+    --primary: 221 83% 55%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 217.2 32.6% 17.5%;
@@ -96,10 +96,10 @@
 
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 14 100% 60%;
+    --ring: 221 83% 60%;
 
     --gradient-1: 24 24 27;
     --gradient-2: 39 39 42;
-    --gradient-3: 244 124 44;
-    --gradient-4: 120 60 30;
+    --gradient-3: 37 99 235;
+    --gradient-4: 30 58 138;
 }

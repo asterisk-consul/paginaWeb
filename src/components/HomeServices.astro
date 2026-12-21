@@ -1,0 +1,56 @@
+---
+const areas = [
+  {
+    title: "Procesos y gestión",
+    text: "Junto a Simpla Gestión, ordenamos la operación y definimos indicadores.",
+    detail: "Procesos claros para trabajar mejor.",
+  },
+  {
+    title: "Sistemas e integraciones",
+    text: "Conectamos tus herramientas e implementamos AsteriskSuite según tus necesidades.",
+    detail: "Información compartida, sin cargarla dos veces.",
+  },
+  {
+    title: "Automatización e IA",
+    text: "Conectamos agentes para consultar información y ejecutar tareas habilitadas.",
+    detail: "Menos trabajo repetitivo para tu equipo.",
+  },
+];
+---
+
+<section class="areas" aria-labelledby="areas-title">
+  <div class="page-shell">
+    <div class="areas-heading">
+      <div>
+        <p class="eyebrow">Cómo te ayudamos</p>
+        <h2 id="areas-title">Tres áreas que se complementan.</h2>
+      </div>
+      <a href="/service">Conocé nuestros servicios <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="areas-grid">
+      {areas.map((area, index) => (
+        <article>
+          <span class="number" aria-hidden="true">0{index + 1}</span>
+          <h3>{area.title}</h3>
+          <p>{area.text}</p>
+          <p class="outcome">{area.detail}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .areas { padding-block: clamp(2.5rem, 4vw, 4rem); }
+  .areas-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.75rem; }
+  .eyebrow, .number { color: hsl(var(--primary)); font-size: 0.75rem; font-weight: 600; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.75rem; }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.75rem); line-height: 1.15; letter-spacing: -0.035em; margin: 0; }
+  .areas-heading a { font-size: 0.875rem; text-underline-offset: 0.25rem; }
+  .areas-grid { display: grid; gap: 1rem; }
+  article { display: flex; flex-direction: column; padding: clamp(1.25rem, 2vw, 2rem); background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 1rem; }
+  h3 { font-size: 1.3rem; margin: 0.75rem 0; letter-spacing: -0.02em; }
+  article p { color: hsl(var(--muted-foreground)); font-size: 0.95rem; line-height: 1.65; margin: 0 0 1.5rem; }
+  article .outcome { margin: auto 0 0; border-top: 1px solid hsl(var(--border)); padding-top: 1rem; font-size: 0.8125rem; font-weight: 500; color: hsl(var(--foreground)); }
+  @media (min-width: 900px) { .areas-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

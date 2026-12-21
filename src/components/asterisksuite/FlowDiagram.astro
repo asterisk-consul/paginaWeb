@@ -1,0 +1,360 @@
+---
+import AsteriskSuiteLogo from "../AsteriskSuiteLogo.astro";
+
+const consultoria = [
+  "Ordenamos procesos administrativos",
+  "Organizamos datos",
+  "Definimos indicadores",
+];
+
+const agentes = [
+  "Consultan información",
+  "Automatizan tareas repetitivas",
+  "Crean documentos según permisos",
+];
+---
+
+<section id="conexiones" class="flow-section">
+  <div class="page-shell">
+    <div class="flow-heading">
+      <h2 class="flow-title">
+        Así se conecta<span class="flow-title-accent"> tu operación.</span>
+      </h2>
+      <p class="flow-subtitle">
+        AsteriskSuite conecta los procesos definidos con agentes de IA y otras herramientas.
+      </p>
+    </div>
+
+    <div
+      class="flow"
+      role="group"
+      aria-label="Asterisk y Simpla Gestión ordenan procesos, datos e indicadores. AsteriskSuite centraliza la gestión y se conecta con agentes de IA y otros sistemas."
+    >
+      <article class="flow-card">
+        <p class="flow-tag">01 · Consultoría</p>
+        <h3 class="flow-card-title">
+          Asterisk +
+          <a
+            href="https://simplagestion.com.ar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Simpla Gestión</a
+          >
+        </h3>
+        <ul class="flow-list">
+          {consultoria.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+
+      <div class="flow-link flow-link--consulting" aria-hidden="true">
+        <span class="flow-link-label">Organizan</span>
+        <span class="flow-arrow">→</span>
+      </div>
+
+      <div class="flow-center">
+        <article class="flow-card flow-card--core">
+          <p class="flow-tag">02 · Sistema de gestión</p>
+          <AsteriskSuiteLogo theme="auto" class="flow-logo" />
+          <p class="flow-core-text">
+            Tu operación y tus datos, conectados.
+          </p>
+        </article>
+
+        <div class="flow-down" aria-hidden="true">
+          <span class="flow-arrow">↕</span>
+          <span class="flow-link-label">Intercambian datos</span>
+        </div>
+
+        <article class="flow-card flow-card--secondary">
+          <p class="flow-tag">Otros sistemas</p>
+          <h3 class="flow-card-title">Integraciones</h3>
+          <p class="flow-card-text">
+            Conectamos las herramientas que ya usás.
+          </p>
+        </article>
+      </div>
+
+      <div class="flow-link flow-link--agents" aria-hidden="true">
+        <span class="flow-link-label">Consultan y ejecutan</span>
+        <span class="flow-arrow">↔</span>
+      </div>
+
+      <article class="flow-card">
+        <p class="flow-tag">03 · Agentes de IA</p>
+        <h3 class="flow-card-title">Tu IA, conectada</h3>
+        <p class="flow-card-text">OpenAI, Claude y asistentes compatibles.</p>
+        <ul class="flow-list">
+          {agentes.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .flow-section {
+    position: relative;
+    padding: 3rem 0;
+    scroll-margin-top: 5rem;
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .flow-section {
+      padding: 4rem 0;
+    }
+  }
+
+  .flow-heading {
+    max-width: 52rem;
+    margin: 0 auto 3rem;
+    text-align: center;
+  }
+
+  .flow-title {
+    margin: 0 0 1rem;
+    color: hsl(var(--foreground));
+    font-family: var(--font-family-tight, "Inter Tight", sans-serif);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .flow-title-accent {
+    color: hsl(var(--primary));
+    font-style: italic;
+  }
+
+  .flow-subtitle {
+    margin: 0 auto;
+    max-width: 44rem;
+    color: hsl(var(--muted-foreground));
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .flow {
+      grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 1.15fr) 5.5rem minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+
+    .flow .flow-center { display: contents; }
+    .flow > .flow-card:first-child { grid-column: 1; grid-row: 1; }
+    .flow-link--consulting { grid-column: 2; grid-row: 1; }
+    .flow-card--core { grid-column: 3; grid-row: 1; }
+    .flow-link--agents { grid-column: 4; grid-row: 1; }
+    .flow > .flow-card:last-child { grid-column: 5; grid-row: 1; }
+    .flow-down { grid-column: 3; grid-row: 2; padding-block: 0.5rem; }
+    .flow-card--secondary { grid-column: 3; grid-row: 3; }
+  }
+
+  .flow-card {
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 1rem;
+    background: hsl(var(--card));
+    text-align: left;
+  }
+
+  .flow-tag {
+    margin: 0 0 0.75rem;
+    color: hsl(var(--primary));
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .flow-card-title {
+    margin: 0 0 0.875rem;
+    color: hsl(var(--foreground));
+    font-family: var(--font-family-tight, "Inter Tight", sans-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .flow-card-title a {
+    color: hsl(var(--primary));
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .flow-card-title a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .flow-list {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flow-list li {
+    position: relative;
+    padding-left: 1rem;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .flow-list li::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 0.125rem;
+    background: hsl(var(--primary));
+  }
+
+  .flow-center {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: stretch;
+  }
+
+  .flow-card--core {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1.75rem 1.5rem;
+    border-color: hsl(var(--primary) / 0.45);
+    background:
+      radial-gradient(22rem 14rem at 50% -20%, hsl(var(--primary) / 0.14), transparent 70%),
+      hsl(var(--card));
+    box-shadow: 0 24px 60px -36px hsl(var(--primary) / 0.55);
+    text-align: center;
+  }
+
+  .flow-card--core .flow-tag {
+    margin-bottom: 0;
+  }
+
+  .flow-logo {
+    width: 7.5rem;
+    max-width: 100%;
+  }
+
+  .flow-card--core :global(.suite-logo) {
+    width: 6rem;
+  }
+
+  .flow-card-text + .flow-list {
+    margin-top: 0.75rem;
+  }
+
+  .flow-core-text {
+    margin: 0;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .flow-down {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .flow-card--secondary {
+    padding: 1rem 1.25rem;
+    border-style: dashed;
+    text-align: center;
+  }
+
+  .flow-card--secondary .flow-tag {
+    margin-bottom: 0.4rem;
+  }
+
+  .flow-card--secondary .flow-card-title {
+    margin-bottom: 0.35rem;
+    font-size: 1.05rem;
+  }
+
+  .flow-card-text {
+    margin: 0;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  .flow-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .flow-link-label {
+    line-height: 1.3;
+  }
+
+  .flow-arrow {
+    color: hsl(var(--primary));
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  @media (max-width: 1023px) {
+    .flow-link .flow-arrow {
+      transform: rotate(90deg);
+    }
+
+    .flow-link {
+      padding: 0.5rem 0;
+    }
+  }
+
+  .flow-cta {
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  .flow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border-radius: 0.5rem;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .flow-btn:hover {
+    box-shadow: 0 12px 30px -12px hsl(var(--primary) / 0.7);
+    transform: translateY(-1px);
+  }
+</style>

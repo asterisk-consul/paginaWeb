@@ -1,0 +1,70 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+  steps?: { title: string; text: string }[];
+}
+
+const {
+  title = "Un camino claro, de principio a fin.",
+  subtitle = "Primero entendemos tu empresa. Después elegimos las herramientas.",
+  steps = [
+    {
+      title: "Entendemos",
+      text: "Detectamos qué te hace perder tiempo.",
+    },
+    {
+      title: "Ordenamos",
+      text: "Definimos procesos, prioridades e indicadores.",
+    },
+    {
+      title: "Implementamos",
+      text: "Conectamos el sistema y las automatizaciones.",
+    },
+    {
+      title: "Acompañamos",
+      text: "Capacitamos al equipo y ajustamos la solución.",
+    },
+  ],
+} = Astro.props;
+---
+
+<section id="metodologia" class="py-12 md:py-16 bg-background scroll-mt-20">
+  <div class="page-shell">
+    <div>
+      <div class="mb-8">
+        <p
+          class="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-4"
+        >
+          Nuestro método
+        </p>
+        <h2
+          class="font-family-tight font-medium text-3xl md:text-4xl tracking-tight text-balance mb-3"
+        >
+          {title}
+        </h2>
+        <p class="text-lg text-muted-foreground max-w-xl">
+          {subtitle}
+        </p>
+      </div>
+
+      <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none p-0 m-0">
+        {
+          steps.map((step, index) => (
+            <li class="rounded-xl border border-border bg-card p-6">
+              <span class="font-family-tight text-sm font-semibold text-primary">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 class="font-family-tight text-xl font-semibold tracking-tight mt-3 mb-2">
+                {step.title}
+              </h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">
+                {step.text}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

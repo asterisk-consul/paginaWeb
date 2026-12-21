@@ -12,7 +12,7 @@ const { title, items } = Astro.props;
 ---
 
 <sy-steps-timeline class="relative block py-24">
-  <div class="container mx-auto px-6">
+  <div class="page-shell">
     <!-- Título -->
     <h2
       class="font-family-tight font-regular
@@ -25,23 +25,15 @@ const { title, items } = Astro.props;
     </h2>
 
     <!-- Timeline -->
-    <div class="relative flex gap-12">
-      <!-- Línea -->
-      <div
-        class="w-px
-          bg-gradient-to-b from-secondary to-primary
-          opacity-60 mr-11"
-      >
-      </div>
-
+    <div class="relative">
       <!-- Items -->
-      <div class="flex flex-col gap-12 counter-reset max-w-xl">
+      <div class="counter-reset grid gap-10 md:grid-cols-2 md:gap-x-12">
         {
           items.map((item, i) => (
             <div class={`item ${i === 0 ? "is-active" : ""}`}>
               <div
                 class="
-                  item-inner relative
+                  item-inner relative h-full
                   rounded-2xl
                    backdrop-blur-md
                   py-6 px-4
@@ -113,6 +105,7 @@ const { title, items } = Astro.props;
   /* contador */
   .counter-reset {
     counter-reset: steps;
+    padding-left: 3.5rem;
   }
 
   .item-inner::before {
