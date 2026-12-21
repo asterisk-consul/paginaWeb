@@ -5,7 +5,6 @@ interface Props {
 }
 import "../styles/global.css";
 import { Font } from "astro:assets";
-import favicon from "../assets/asterisksuite_original.svg";
 
 import Footer from "../components/Footer/Footer.astro";
 import NavBar from "@/components/NavBar/NavBar.astro";
@@ -21,8 +20,18 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <Font cssVariable="--font-inter-tight" preload />
     <Font cssVariable="--font-inter" preload />
-    <link rel="icon" type="image/svg+xml" href={favicon.src} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#2563EB" />
     <meta name="description" content={description} />
+    <meta property="og:site_name" content="Asterisk Consultora" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://asteriskconsultora.com/icon-512.png" />
     <title>{title}</title>
   </head>
 

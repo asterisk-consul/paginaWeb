@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="104 105 316 316">
+  <rect x="104" y="105" width="316" height="316" rx="64" fill="#2563EB"/>
+  <g fill="#FFFFFF">
+    <rect x="234" y="112" width="56" height="117" rx="28" transform="rotate(0 262 263)"/>
+    <rect x="234" y="112" width="56" height="117" rx="28" transform="rotate(60 262 263)"/>
+    <rect x="234" y="112" width="56" height="117" rx="28" transform="rotate(120 262 263)"/>
+    <rect x="234" y="112" width="56" height="117" rx="28" transform="rotate(180 262 263)"/>
+    <rect x="234" y="112" width="56" height="117" rx="28" transform="rotate(240 262 263)"/>
+    <rect x="234" y="112" width="56" height="117" rx="28" transform="rotate(300 262 263)"/>
+  </g>
+</svg>
