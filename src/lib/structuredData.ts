@@ -75,6 +75,7 @@ export function structuredData(canonical: string, title: string, article?: Artic
       '@type': 'SoftwareApplication', '@id': softwareId,
       name: 'AsteriskSuite', url: url('/#asterisksuite'),
       applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
       description: 'Software de gestión empresarial desarrollado por Asterisk para conectar procesos e información de la empresa.',
       creator: ref(organizationId), publisher: ref(organizationId),
       subjectOf: { '@type': 'WebPage', '@id': 'https://docs.asterisksuite.cloud/', url: 'https://docs.asterisksuite.cloud/', name: 'Documentación oficial de AsteriskSuite' },
