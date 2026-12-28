@@ -1,0 +1,25 @@
+<aside class="consent-panel" data-consent-panel hidden aria-label="Preferencias de cookies">
+  <p><strong>Cookies analíticas</strong></p>
+  <p>Con tu permiso usamos Google Analytics para conocer las visitas y mejorar nuestros servicios. Podés aceptar, rechazar o cambiar tu elección cuando quieras. No activamos funciones publicitarias.</p>
+  <p data-consent-status aria-live="polite"></p>
+  <div class="consent-actions">
+    <button type="button" data-consent-accept>Aceptar analíticas</button>
+    <button type="button" data-consent-reject>Rechazar analíticas</button>
+  </div>
+</aside>
+<div class="consent-preferences"><button type="button" data-consent-preferences>Preferencias de cookies</button></div>
+<script>
+  import { initializeAnalytics } from '../lib/analytics';
+  initializeAnalytics();
+</script>
+<style>
+  .consent-panel { position: fixed; bottom: 5.5rem; left: 1rem; width: min(28rem, calc(100% - 2rem)); z-index: 100; padding: 1.25rem; border: 1px solid hsl(var(--border)); border-radius: 1rem; background: hsl(var(--background)); color: hsl(var(--foreground)); box-shadow: 0 8px 32px #0003; font-size: .875rem; max-height: 70vh; overflow: auto; }
+  .consent-panel[hidden] { display: none; }
+  .consent-panel p { margin: 0 0 .75rem; }
+  .consent-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .consent-actions button { flex: 1; padding: .65rem; border: 1px solid hsl(var(--primary)); border-radius: .5rem; cursor: pointer; font-weight: 600; }
+  .consent-actions button:first-child { background: hsl(var(--primary)); color: white; }
+  .consent-preferences { text-align: center; padding: .75rem; font-size: .8rem; }
+  .consent-preferences button { text-decoration: underline; cursor: pointer; }
+  button:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+</style>
