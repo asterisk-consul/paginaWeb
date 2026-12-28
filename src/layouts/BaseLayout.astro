@@ -11,6 +11,10 @@ import NavBar from "@/components/NavBar/NavBar.astro";
 import WhatsAppButton from "@/components/WhatsAppButton.astro";
 
 const { title, description } = Astro.props;
+const pathname = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalURL = new URL(pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -27,6 +31,8 @@ const { title, description } = Astro.props;
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#2563EB" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:site_name" content="Asterisk Consultora" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

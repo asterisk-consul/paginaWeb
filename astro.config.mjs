@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 
 export default defineConfig({
+  site: "https://asteriskconsultora.com",
   integrations: [],
   vite: {
     plugins: [tailwindcss()],
