@@ -128,6 +128,7 @@ export function initializeAnalytics() {
       : section ? 'page_section' : 'floating_button';
     if (['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(destination.hostname)) emit('whatsapp_click', location);
     if (destination.hostname === 'docs.asterisksuite.cloud') emit('documentation_click', location);
-    if (anchor.dataset.analyticsErp === 'true' || (destination.origin === window.location.origin && destination.hash === '#asterisksuite')) emit('asterisksuite_click', location);
+    const isErpPage = destination.origin === window.location.origin && destination.pathname.replace(/\/+$/, '') === '/asterisksuite';
+    if (anchor.dataset.analyticsErp === 'true' || isErpPage || (destination.origin === window.location.origin && destination.hash === '#asterisksuite')) emit('asterisksuite_click', location);
   });
 }

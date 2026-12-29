@@ -4,6 +4,7 @@ interface Props {
   description: string;
   noindex?: boolean;
   article?: ArticleMetadata;
+  ogImage?: string;
 }
 import { structuredData, serializeStructuredData, type ArticleMetadata } from '../lib/structuredData';
 import "../styles/global.css";
@@ -14,7 +15,7 @@ import Footer from "../components/Footer/Footer.astro";
 import NavBar from "@/components/NavBar/NavBar.astro";
 import WhatsAppButton from "@/components/WhatsAppButton.astro";
 
-const { title, description, noindex = false, article } = Astro.props;
+const { title, description, noindex = false, article, ogImage = '/icon-512.png' } = Astro.props;
 const pathname = Astro.url.pathname.endsWith("/")
   ? Astro.url.pathname
   : `${Astro.url.pathname}/`;
@@ -43,7 +44,7 @@ const canonicalURL = new URL(pathname, Astro.site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://asteriskconsultora.com/icon-512.png" />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
     <title>{title}</title>
   </head>
 

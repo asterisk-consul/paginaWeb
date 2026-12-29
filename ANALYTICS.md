@@ -20,7 +20,7 @@ La URL de medición conserva solo el pathname canónico y los parámetros `utm_s
 | Evento | Disparador |
 | --- | --- |
 | `whatsapp_click` | Enlaces hacia wa.me, api.whatsapp.com o web.whatsapp.com |
-| `asterisksuite_click` | CTA marcado `data-analytics-erp="true"` o enlace interno a #asterisksuite |
+| `asterisksuite_click` | CTA marcado `data-analytics-erp="true"`, enlace interno a /asterisksuite/ o enlace heredado a #asterisksuite. Una sola emisión aunque coincidan varios criterios. |
 | `documentation_click` | Enlace al dominio docs.asterisksuite.cloud |
 | `generate_lead` | Confirmación HTTP exitosa y `success: true` del proveedor del formulario |
 

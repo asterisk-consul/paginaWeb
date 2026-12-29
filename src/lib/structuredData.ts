@@ -1,3 +1,5 @@
+import { suiteModules } from '../data/asterisksuite';
+
 export interface ArticleMetadata {
   title: string;
   description: string;
@@ -49,7 +51,7 @@ export function structuredData(canonical: string, title: string, article?: Artic
     },
   ];
 
-  if (pathname === '/' || pathname === '/service/' || pathname === '/consultoria-de-procesos/') {
+  if (pathname === '/' || pathname === '/service/' || pathname === '/consultoria-de-procesos/' || pathname === '/asterisksuite/') {
     graph.push({
       '@type': 'Organization', '@id': partnerId,
       name: 'Simpla Gestión', url: 'https://simplagestion.com.ar/',
@@ -64,6 +66,7 @@ export function structuredData(canonical: string, title: string, article?: Artic
       ['ia', 'Inteligencia artificial aplicada a la gestión', 'Conexión de agentes de IA para consultar información y ejecutar tareas habilitadas.'],
     ];
     for (const [key, name, description] of services) {
+      if (pathname === '/asterisksuite/') continue;
       if (pathname === '/consultoria-de-procesos/' && key !== 'procesos') continue;
       graph.push({
         '@type': 'Service', '@id': url(`/service/#${key}`),
@@ -78,17 +81,20 @@ export function structuredData(canonical: string, title: string, article?: Artic
     }
     graph.push({
       '@type': 'SoftwareApplication', '@id': softwareId,
-      name: 'AsteriskSuite', url: url('/#asterisksuite'),
+      name: 'AsteriskSuite', url: url('/asterisksuite/'),
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url('/asterisksuite/') },
+      screenshot: url('/branding/asterisksuite-login.png'),
+      featureList: suiteModules.map(module => module.name),
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
-      description: 'Software de gestión empresarial desarrollado por Asterisk para conectar procesos e información de la empresa.',
+      description: 'Software ERP de gestión empresarial desarrollado por Asterisk para conectar procesos e información. Funcionalidades y módulos sujetos al plan, su madurez y el alcance de implementación.',
       creator: ref(organizationId), publisher: ref(organizationId),
       subjectOf: { '@type': 'WebPage', '@id': 'https://docs.asterisksuite.cloud/', url: 'https://docs.asterisksuite.cloud/', name: 'Documentación oficial de AsteriskSuite' },
     });
   }
 
   if (pathname !== '/') {
-    const labels: Record<string, string> = { '/about/': 'Nosotros', '/service/': 'Servicios', '/blog/': 'Blog', '/consultoria-de-procesos/': 'Consultoría de procesos' };
+    const labels: Record<string, string> = { '/about/': 'Nosotros', '/service/': 'Servicios', '/blog/': 'Blog', '/consultoria-de-procesos/': 'Consultoría de procesos', '/asterisksuite/': 'AsteriskSuite' };
     const crumbs = [{ name: 'Inicio', item: url('/') }];
     if (pathname === '/consultoria-de-procesos/') crumbs.push({ name: 'Servicios', item: url('/service/') });
     if (article) crumbs.push({ name: 'Blog', item: url('/blog/') });

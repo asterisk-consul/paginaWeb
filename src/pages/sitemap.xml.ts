@@ -8,6 +8,7 @@ const staticPages = [
   "/about/",
   "/service/",
   "/consultoria-de-procesos/",
+  "/asterisksuite/",
   "/blog/",
 ];
 

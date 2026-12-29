@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+import Faqs from '../components/Faqs.astro';
+import { suiteModules, suiteDocs } from '../data/asterisksuite';
+
+const whatsapp = 'https://wa.me/5493534746217';
+const demo = `${whatsapp}?text=${encodeURIComponent('Hola, quisiera solicitar una demostración de AsteriskSuite para mi empresa.')}`;
+const problems = [
+  ['Información dispersa', 'Reuní documentos y datos operativos en un espacio de trabajo compartido, con acceso según el rol de cada persona.'],
+  ['Carga duplicada', 'Conectá los documentos del circuito para seguir una operación sin reconstruir su historia entre planillas.'],
+  ['Falta de control', 'Consultá saldos, existencias y pendientes con vistas y reportes que ayuden a identificar qué necesita atención.'],
+  ['Procesos manuales', 'Evaluá qué tareas conviene integrar o automatizar, manteniendo las autorizaciones y revisiones necesarias.'],
+];
+const steps = [
+  ['Entender la operación', 'Relevamos procesos, información y prioridades junto al equipo. Cuando el proyecto lo requiere, Simpla Gestión aporta su mirada de gestión empresarial.'],
+  ['Definir el alcance', 'Acordamos módulos, datos iniciales, integraciones y permisos. Revisamos la madurez de cada funcionalidad antes de comprometer su uso.'],
+  ['Implementar y capacitar', 'Configuramos los circuitos elegidos, probamos con el equipo y acompañamos la adopción según el plan acordado.'],
+  ['Acompañar y ajustar', 'Revisamos dificultades, necesidades de soporte e indicadores para ajustar la forma de trabajar y planificar nuevas etapas.'],
+];
+const faqs = [
+  { question: '¿Para qué empresas está pensado AsteriskSuite?', answer: 'La propuesta está dirigida a PyMEs de Argentina y Latinoamérica, especialmente industriales, distribuidoras e importadoras que necesitan conectar su operación. La adecuación al negocio se evalúa durante el diagnóstico y la demostración.' },
+  { question: '¿Todos los módulos están incluidos?', answer: 'No necesariamente. Las funcionalidades disponibles dependen del plan, los módulos habilitados, su madurez y el alcance de implementación acordado. La documentación pública se identifica como alpha; revisamos las capacidades necesarias para cada proyecto.' },
+  { question: '¿Puedo integrar las herramientas que ya utilizo?', answer: 'Evaluamos las herramientas actuales, los datos que deben compartir y los puntos de conexión disponibles. El alcance y la viabilidad de cada integración se definen antes de implementarla.' },
+  { question: '¿Qué puede hacer la inteligencia artificial por MCP?', answer: 'Un cliente de IA compatible puede consultar información y ejecutar las herramientas autorizadas para un usuario y una empresa. La documentación incluye búsquedas, órdenes de venta en borrador, borradores de facturas de compra y tareas del CRM. Los permisos y alcances concedidos limitan cada acción; los borradores se revisan antes de confirmarlos.' },
+  { question: '¿Simpla Gestión desarrolla el software?', answer: 'AsteriskSuite es desarrollado por Asterisk. Simpla Gestión es un socio estratégico independiente que aporta consultoría y gestión empresarial cuando forma parte del alcance del proyecto.' },
+  { question: '¿Cómo solicito una demostración?', answer: 'Contactanos por WhatsApp y contanos el rubro de tu empresa y qué procesos necesitás conectar. Coordinamos una demostración orientada a esas necesidades y revisamos qué funcionalidades están disponibles para tu caso.' },
+];
+---
+
+<Layout title="AsteriskSuite | Software ERP para PyMEs"
+  description="Conocé AsteriskSuite, el software ERP para PyMEs industriales, distribuidoras e importadoras de Argentina y Latinoamérica. Solicitá una demostración."
+  ogImage="/branding/asterisksuite-login.png">
+  <div class="erp-page">
+    <section id="asterisksuite" class="page-shell erp-hero" aria-labelledby="erp-title">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true"> / </span><span>AsteriskSuite</span></nav>
+      <p class="eyebrow">AsteriskSuite · Software de gestión empresarial</p>
+      <h1 id="erp-title">El software ERP que conecta los procesos de tu empresa.</h1>
+      <p class="lead">Centralizá la información de tu negocio, automatizá tareas administrativas y tomá decisiones basadas en datos con AsteriskSuite.</p>
+      <p>Para PyMEs de Argentina y Latinoamérica que necesitan conectar administración, operaciones y gestión.</p>
+      <div class="actions"><a class="btn btn-primary" data-analytics-erp="true" href={demo}>Solicitar una demostración</a><a class="text-link" href="#modulos">Explorar módulos ↓</a></div>
+      <p class="scope">Funcionalidades sujetas al plan, madurez y alcance de implementación. Validamos la disponibilidad para cada proyecto.</p>
+      <figure class="product-screen">
+        <a href="/branding/asterisksuite-login.png" target="_blank" rel="noopener noreferrer" aria-label="Ampliar captura real del acceso a AsteriskSuite"><img src="/branding/asterisksuite-login.png" width="1782" height="867" alt="Captura real de la pantalla de acceso a AsteriskSuite, con los datos de usuario ocultos" fetchpriority="high" /></a>
+        <figcaption>Acceso real a AsteriskSuite. Datos de usuario ocultos. En la demostración revisamos los circuitos relevantes para tu empresa.</figcaption>
+      </figure>
+    </section>
+
+    <section class="page-shell erp-section" aria-labelledby="problems-title">
+      <p class="eyebrow">Del trabajo aislado a la información compartida</p><h2 id="problems-title">Menos tareas repetidas. Más visibilidad de la operación.</h2>
+      <div class="erp-grid four">{problems.map(([name, text]) => <article class="erp-card"><h3>{name}</h3><p>{text}</p></article>)}</div>
+    </section>
+
+    <section id="modulos" class="page-shell erp-section" aria-labelledby="modules-title">
+      <p class="eyebrow">Capacidades documentadas</p><h2 id="modules-title">Módulos para conectar las distintas áreas.</h2>
+      <p>Definimos qué necesita tu empresa y en qué orden implementarlo. Esta es una síntesis de las áreas descritas en la documentación oficial; no implica que estén incluidas en todos los planes.</p>
+      <div class="erp-grid modules">{suiteModules.map(module => <article class="erp-card"><h3>{module.name}</h3><p>{module.text}</p><a class="text-link" href={new URL(module.path, suiteDocs).href} target="_blank" rel="noopener noreferrer">Ver documentación de {module.name.toLowerCase()} →</a></article>)}</div>
+    </section>
+
+    <section class="page-shell erp-section" aria-labelledby="integration-title">
+      <p class="eyebrow">Una operación conectada</p><h2 id="integration-title">Cada área trabaja sobre el mismo circuito.</h2>
+      <p>En ventas, los presupuestos y órdenes se vinculan con la entrega, la facturación y el cobro. En compras, el recorrido conecta la orden, la factura, la recepción de mercadería y el pago.</p>
+      <ol class="circuit" aria-label="Ejemplo de circuito comercial"><li>Venta</li><li>Preparación y entrega</li><li>Facturación</li><li>Cobro y seguimiento</li></ol>
+      <p>Los documentos y movimientos permiten seguir la operación entre ventas, stock, logística y tesorería. Los accesos respetan los permisos del usuario y los efectos de cada documento dependen de su estado y confirmación.</p>
+      <p>Si tu empresa utiliza otras herramientas, evaluamos las integraciones necesarias y su viabilidad dentro del proyecto.</p>
+    </section>
+
+    <section class="page-shell erp-section ai-section" aria-labelledby="ai-title">
+      <p class="eyebrow">Inteligencia artificial mediante MCP</p><h2 id="ai-title">Consultas y acciones autorizadas, dentro de tu contexto de trabajo.</h2>
+      <p>AsteriskSuite expone herramientas mediante MCP para conectar clientes de IA compatibles. Cada autorización queda asociada a un usuario y una empresa; las herramientas respetan los permisos vigentes y los alcances concedidos.</p>
+      <ul class="feature-list"><li>Consultar productos, existencias, terceros y documentos.</li><li>Preparar órdenes de venta y facturas de compra en borrador.</li><li>Crear, editar y mover tareas del CRM cuando esté habilitado.</li></ul>
+      <p>Crear un borrador no confirma el documento ni equivale a registrar pagos o movimientos de stock. El equipo revisa la información antes de continuar el circuito. La habilitación técnica, el cliente de IA y los permisos se revisan en la implementación.</p>
+      <a class="text-link" href={`${suiteDocs}administracion/conexiones-de-ia/`} target="_blank" rel="noopener noreferrer">Consultar el alcance y los requisitos de MCP →</a>
+    </section>
+
+    <section class="page-shell erp-section" aria-labelledby="implementation-title">
+      <p class="eyebrow">Implementación y acompañamiento</p><h2 id="implementation-title">Primero el proceso. Después la herramienta.</h2>
+      <p>Asterisk desarrolla e implementa AsteriskSuite. <a class="text-link" href="https://simplagestion.com.ar/" target="_blank" rel="noopener noreferrer">Simpla Gestión</a> es un socio estratégico independiente en consultoría y gestión empresarial. Coordinamos ambos aportes según las necesidades y el alcance acordado.</p>
+      <ol class="erp-grid four step-list">{steps.map(([name, text], index) => <li class="erp-card"><span class="eyebrow">0{index + 1}</span><h3>{name}</h3><p>{text}</p></li>)}</ol>
+      <a class="text-link" href="/consultoria-de-procesos/">Conocé nuestra consultoría de procesos para PyMEs →</a>
+    </section>
+
+    <section class="page-shell erp-section" aria-labelledby="audience-title">
+      <p class="eyebrow">¿Para quién es?</p><h2 id="audience-title">Empresas que necesitan coordinar más de un área.</h2>
+      <div class="erp-grid three">
+        <article class="erp-card"><h3>PyMEs industriales</h3><p>Para evaluar la conexión entre compras, insumos, fabricación por BOM, stock y comercialización.</p></article>
+        <article class="erp-card"><h3>Distribuidoras</h3><p>Para ordenar pedidos, existencias, preparación, despachos y seguimiento de cobros.</p></article>
+        <article class="erp-card"><h3>Importadoras</h3><p>Para vincular compras y abastecimiento con operaciones internacionales, contenedores, gastos y documentación.</p></article>
+      </div>
+      <p>Trabajamos la propuesta para empresas B2B de Argentina y Latinoamérica. En cada caso validamos la adecuación funcional y los requerimientos del negocio antes de definir la implementación.</p>
+    </section>
+
+    <section class="page-shell erp-section documentation" aria-labelledby="docs-title">
+      <p class="eyebrow">Documentación oficial</p><h2 id="docs-title">Revisá los procesos antes de dar el siguiente paso.</h2>
+      <p>Las guías describen circuitos, permisos y requisitos. La documentación se identifica como alpha: las funcionalidades y los módulos disponibles dependen del plan, su madurez y el alcance de implementación.</p>
+      <div class="actions"><a class="text-link" href={suiteDocs} target="_blank" rel="noopener noreferrer">Explorar documentación de AsteriskSuite →</a><a class="text-link" href={`${suiteDocs}administracion/planes-y-modulos/`} target="_blank" rel="noopener noreferrer">Cómo se habilitan los módulos →</a></div>
+    </section>
+  </div>
+
+  <Faqs title="Preguntas frecuentes" mobileTitle="Preguntas frecuentes" subtitle="Información para evaluar AsteriskSuite con tu equipo." items={faqs} />
+
+  <section id="contacto" class="page-shell erp-contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Veamos cómo encaja AsteriskSuite en tu empresa.</h2>
+    <p>Contanos tu rubro y los procesos que necesitás conectar. Coordinemos una demostración enfocada en tu operación.</p>
+    <div class="actions"><a class="btn btn-primary" data-analytics-erp="true" href={demo}>Solicitar una demostración</a><a class="text-link" data-analytics-erp="true" href={whatsapp}>Contactar por WhatsApp →</a></div>
+  </section>
+</Layout>
+
+<style>
+  .erp-hero { padding-block: clamp(2rem, 5vw, 4.5rem); }
+  .breadcrumbs { font-size: .8rem; margin-bottom: 2rem; color: hsl(var(--muted-foreground)); }
+  .breadcrumbs a, .text-link { text-decoration: underline; text-underline-offset: .25rem; }
+  .eyebrow { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: hsl(var(--primary)); margin-bottom: 1rem; }
+  h1 { max-width: 23ch; font-size: clamp(2.2rem, 4.5vw, 4.8rem); line-height: 1.08; letter-spacing: -.04em; margin-bottom: 1.5rem; }
+  h2 { max-width: 36ch; font-size: clamp(1.65rem, 2.8vw, 2.8rem); line-height: 1.18; letter-spacing: -.025em; margin-bottom: 1.5rem; }
+  h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: .75rem; }
+  p { color: hsl(var(--muted-foreground)); line-height: 1.75; max-width: 85ch; margin-bottom: 1rem; }
+  .lead { font-size: 1.2rem; max-width: 65ch; }
+  .scope { margin-top: 1rem; font-size: .8rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-block: 1.5rem; }
+  .btn { white-space: normal; text-align: center; }
+  .product-screen { max-width: 1100px; margin: 2.5rem auto 0; border: 1px solid hsl(var(--border)); border-radius: 1rem; overflow: hidden; background: hsl(var(--card)); }
+  .product-screen img { width: 100%; height: auto; display: block; }
+  figcaption { font-size: .8rem; color: hsl(var(--muted-foreground)); padding: 1rem; }
+  .erp-section { padding-block: clamp(2rem, 4vw, 4rem); scroll-margin-top: 6rem; }
+  .erp-grid { display: grid; gap: 1rem; margin-block: 1.5rem; }
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .erp-card { padding: 1.5rem; border: 1px solid hsl(var(--border)); border-radius: 1rem; background: hsl(var(--card)); display: flex; flex-direction: column; }
+  .erp-card .text-link { margin-top: auto; font-size: .875rem; }
+  .erp-card p { margin-bottom: 1rem; }
+  .step-list { padding-left: 0; list-style: none; }
+  .circuit { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; margin-block: 1.5rem; }
+  .circuit li { padding: .75rem 1rem; border: 1px solid hsl(var(--border)); border-radius: .5rem; font-weight: 600; }
+  .circuit li:not(:last-child)::after { content: ' →'; color: hsl(var(--primary)); }
+  .ai-section, .documentation { background: hsl(var(--card)); border-block: 1px solid hsl(var(--border)); }
+  .feature-list { list-style: disc; padding-left: 1.25rem; line-height: 1.8; margin-bottom: 1.5rem; }
+  .erp-contact { padding-block: 3rem 5rem; text-align: center; }
+  .erp-contact h2, .erp-contact p { margin-inline: auto; }
+  .erp-contact .actions { justify-content: center; }
+  @media (max-width: 1000px) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .erp-grid { grid-template-columns: 1fr; } }
+</style>
