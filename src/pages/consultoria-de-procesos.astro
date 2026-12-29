@@ -1,0 +1,125 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+import Faqs from '../components/Faqs.astro';
+
+const whatsapp = 'https://wa.me/5493534746217';
+const problems = [
+  { title: 'Información dispersa', text: 'Planillas, mensajes y sistemas que no comparten datos. El equipo vuelve a cargar información y cuesta saber cuál es la versión correcta.' },
+  { title: 'Tareas que dependen de una persona', text: 'Aprobaciones, conocimientos y decisiones concentrados. Cuando esa persona no está, la operación se demora.' },
+  { title: 'Urgencias que se repiten', text: 'Errores, retrabajos y pendientes que consumen tiempo. Se resuelve el problema del día, pero su causa sigue presente.' },
+];
+const steps = [
+  { title: 'Diagnóstico', text: 'Relevamos cómo trabaja el equipo, qué herramientas utiliza y dónde aparecen esperas, errores o duplicaciones. Acordamos qué procesos revisar primero.' },
+  { title: 'Planificación', text: 'Definimos prioridades, responsables y un plan de acciones según el impacto esperado, el esfuerzo y los recursos disponibles.' },
+  { title: 'Implementación', text: 'Acompañamos los cambios en los circuitos de trabajo, la documentación y la adopción de herramientas. Probamos con el equipo antes de ampliar su uso.' },
+  { title: 'Seguimiento', text: 'Revisamos indicadores y dificultades de uso. Ajustamos lo que no funciona y acordamos el siguiente paso de mejora continua.' },
+];
+const questions = [
+  { question: '¿Qué es la consultoría de procesos para PyMEs?', answer: 'Es un trabajo de diagnóstico y mejora de la forma en que opera una empresa: tareas, responsables, información y herramientas. Busca identificar problemas y acordar cambios que el equipo pueda aplicar y sostener.' },
+  { question: '¿Es necesario cambiar el sistema de gestión?', answer: 'No necesariamente. Primero revisamos los procesos y las herramientas existentes. La recomendación puede ser ordenar el uso del sistema actual, integrar herramientas o evaluar una implementación de AsteriskSuite, según lo detectado.' },
+  { question: '¿Cómo trabajan Asterisk y Simpla Gestión?', answer: 'Son organizaciones independientes que trabajan como socios estratégicos. Simpla Gestión aporta consultoría y gestión empresarial; Asterisk conecta ese trabajo con sistemas, integraciones y automatización. El alcance de cada intervención se acuerda para cada proyecto.' },
+  { question: '¿Se puede automatizar antes de ordenar los procesos?', answer: 'Conviene entender primero las reglas, los responsables y las excepciones. Automatizar un circuito confuso puede repetir sus errores más rápido. Por eso priorizamos el ordenamiento antes de elegir qué automatizar.' },
+  { question: '¿Qué empresas pueden solicitar un diagnóstico?', answer: 'La propuesta está dirigida a PyMEs de Argentina y Latinoamérica que necesitan ordenar su crecimiento. En la conversación inicial revisamos la situación de la empresa y acordamos el alcance y la modalidad de trabajo.' },
+  { question: '¿Cuánto dura el trabajo y qué resultados se pueden esperar?', answer: 'Los plazos y entregables dependen de los procesos involucrados, la información disponible y la participación del equipo. Se acuerdan después de conocer la situación inicial. Los avances se evalúan con indicadores, sin prometer resultados iguales para todas las empresas.' },
+];
+---
+
+<Layout
+  title="Consultoría de Procesos para PyMEs | Asterisk"
+  description="Consultoría de procesos para PyMEs de Argentina y Latinoamérica. Asterisk y Simpla Gestión te ayudan a detectar cuellos de botella, ordenar la operación y definir indicadores."
+>
+  <div class="process-page">
+    <section class="page-shell process-hero" aria-labelledby="process-title">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true"> / </span><a href="/service/">Servicios</a><span aria-hidden="true"> / </span><span>Consultoría de procesos</span></nav>
+      <p class="eyebrow">Consultoría de procesos para PyMEs · Argentina y Latinoamérica</p>
+      <h1 id="process-title">Consultoría de procesos para empresas que necesitan crecer con orden.</h1>
+      <p class="lead">Crecer también significa revisar cómo se trabaja. En Asterisk Consultora, junto a Simpla Gestión como socio estratégico, ayudamos a ordenar procesos administrativos y operativos, detectar cuellos de botella y definir indicadores de gestión.</p>
+      <div class="actions"><a href={whatsapp} class="btn btn-primary">Solicitar un diagnóstico empresarial</a><a href="#metodologia-procesos" class="text-link">Conocé nuestra metodología ↓</a></div>
+    </section>
+
+    <section class="page-shell process-section" aria-labelledby="problems-title">
+      <p class="eyebrow">Problemas habituales</p>
+      <h2 id="problems-title">Cuando el trabajo crece, los desajustes se hacen visibles.</h2>
+      <div class="process-grid">{problems.map(problem => <article class="process-card"><h3>{problem.title}</h3><p>{problem.text}</p></article>)}</div>
+    </section>
+
+    <section class="page-shell process-section split" aria-labelledby="bottlenecks-title">
+      <div><p class="eyebrow">Cuellos de botella</p><h2 id="bottlenecks-title">Encontrar dónde se frena la operación.</h2></div>
+      <div><p>Seguimos el recorrido de una tarea desde que comienza hasta que se completa: quién la recibe, qué necesita para avanzar y qué sucede cuando hay una excepción. Así podemos distinguir una falta de capacidad de una regla poco clara o de información que llega tarde.</p><p>La optimización de procesos empresariales empieza por comprender esas causas. Priorizamos los puntos críticos con el equipo, en lugar de sumar herramientas sin un objetivo definido.</p></div>
+    </section>
+
+    <section class="page-shell process-section" aria-labelledby="organization-title">
+      <p class="eyebrow">Procesos administrativos y operativos</p><h2 id="organization-title">Reglas claras para trabajar de forma coordinada.</h2>
+      <p class="section-intro">Revisamos los circuitos relevantes para tu empresa, como compras, ventas, administración o seguimiento de tareas. El alcance se define a partir del diagnóstico.</p>
+      <ul class="process-grid plain-list">
+        <li class="process-card"><h3>Responsables y criterios</h3><p>Definimos quién realiza cada tarea, quién decide y qué condiciones permiten pasar al siguiente paso.</p></li>
+        <li class="process-card"><h3>Información y registros</h3><p>Ordenamos qué datos se necesitan, dónde se registran y cómo se comparten para evitar cargas duplicadas.</p></li>
+        <li class="process-card"><h3>Documentación útil</h3><p>Dejamos pautas de trabajo que ayuden a resolver dudas, capacitar al equipo y sostener los cambios.</p></li>
+      </ul>
+    </section>
+
+    <section id="metodologia-procesos" class="page-shell process-section" aria-labelledby="method-title">
+      <p class="eyebrow">Metodología</p><h2 id="method-title">Diagnóstico, planificación, implementación y seguimiento.</h2>
+      <ol class="process-grid steps plain-list">{steps.map((step, index) => <li class="process-card"><span class="eyebrow">0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+    </section>
+
+    <section class="page-shell process-section split" aria-labelledby="partners-title">
+      <div><p class="eyebrow">Trabajo conjunto</p><h2 id="partners-title">Asterisk + Simpla Gestión: gestión empresarial y tecnología.</h2></div>
+      <div><p><strong>Simpla Gestión</strong> es nuestro socio estratégico independiente en consultoría y gestión empresarial. Su aporte ayuda a revisar la organización del negocio, la planificación y los criterios de gestión.</p><p><strong>Asterisk Consultora</strong> conecta los procesos definidos con sistemas de gestión, integraciones y automatización. Coordinamos ambos aportes según las necesidades detectadas y el alcance acordado.</p><a class="text-link" href="https://simplagestion.com.ar/" target="_blank" rel="noopener noreferrer">Conocé Simpla Gestión →</a></div>
+    </section>
+
+    <section class="page-shell process-section technology" aria-labelledby="technology-title">
+      <p class="eyebrow">Herramientas según el diagnóstico</p><h2 id="technology-title">AsteriskSuite e inteligencia artificial donde aportan valor.</h2>
+      <p>La automatización de procesos administrativos se evalúa sobre tareas concretas: carga repetida, intercambio de información o seguimiento de pendientes. Cuando hace falta un sistema de gestión, podemos implementar AsteriskSuite e integrar las herramientas existentes.</p>
+      <p>Los agentes de inteligencia artificial pueden facilitar consultas y ejecutar tareas habilitadas. Su incorporación depende de los datos disponibles, los permisos y los controles necesarios; las decisiones y revisiones del equipo siguen formando parte del proceso.</p>
+      <div class="actions"><a class="text-link" href="/#asterisksuite" data-analytics-erp="true">Conocé AsteriskSuite →</a><a class="text-link" href="https://docs.asterisksuite.cloud/" target="_blank" rel="noopener noreferrer">Consultar documentación oficial →</a></div>
+    </section>
+
+    <section class="page-shell process-section" aria-labelledby="indicators-title">
+      <p class="eyebrow">Indicadores de gestión y mejora continua</p><h2 id="indicators-title">Medir el avance para decidir el siguiente paso.</h2>
+      <p class="section-intro">Definimos una situación inicial y revisamos indicadores acordes al proceso. Algunos ejemplos a evaluar son:</p>
+      <ul class="indicator-list"><li>Tiempo de resolución de una tarea o solicitud.</li><li>Pendientes y demoras en cada etapa del circuito.</li><li>Errores de carga y tareas que requieren retrabajo.</li><li>Cumplimiento de los pasos y responsabilidades acordados.</li></ul>
+      <p>El seguimiento permite identificar avances y ajustes necesarios. Los resultados dependen de la situación de partida, la implementación y la adopción del equipo; no se garantizan porcentajes de mejora ni plazos universales.</p>
+    </section>
+  </div>
+
+  <Faqs title="Preguntas frecuentes" mobileTitle="Preguntas frecuentes" subtitle="Lo que necesitás saber antes de empezar." items={questions} />
+
+  <section id="contacto" class="page-shell process-contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">¿Dónde se está frenando tu empresa?</h2>
+    <p>Contanos qué proceso te preocupa y qué necesitás ordenar. Conversemos para definir un diagnóstico empresarial y sus próximos pasos.</p>
+    <a href={whatsapp} class="btn btn-primary">Solicitar diagnóstico por WhatsApp</a>
+  </section>
+</Layout>
+
+<style>
+  .process-hero { padding-block: clamp(2rem, 5vw, 5rem); }
+  .breadcrumbs { font-size: .8rem; margin-bottom: 2rem; color: hsl(var(--muted-foreground)); }
+  .breadcrumbs a { text-decoration: underline; text-underline-offset: .2rem; }
+  .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: hsl(var(--primary)); margin-bottom: .9rem; }
+  h1 { max-width: 22ch; font-size: clamp(2.2rem, 4.5vw, 4.8rem); line-height: 1.08; letter-spacing: -.04em; margin-bottom: 1.5rem; }
+  h2 { font-size: clamp(1.65rem, 2.8vw, 2.8rem); line-height: 1.18; letter-spacing: -.025em; margin-bottom: 1.5rem; max-width: 34ch; }
+  h3 { font-size: 1.15rem; margin-bottom: .8rem; font-weight: 600; }
+  p { line-height: 1.75; margin-bottom: 1rem; color: hsl(var(--muted-foreground)); }
+  strong { color: hsl(var(--foreground)); }
+  .lead { font-size: 1.15rem; max-width: 70ch; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 1.75rem; }
+  .text-link { text-decoration: underline; text-underline-offset: .25rem; font-weight: 600; }
+  .process-section { padding-block: clamp(2rem, 4vw, 4rem); scroll-margin-top: 6rem; }
+  .section-intro { max-width: 75ch; }
+  .process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .plain-list { list-style: none; padding-left: 0; }
+  .process-card { padding: 1.5rem; background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 1rem; }
+  .process-card p { margin-bottom: 0; }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .steps h3 { margin-top: .75rem; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .technology { background: hsl(var(--card)); border-block: 1px solid hsl(var(--border)); }
+  .technology p { max-width: 85ch; }
+  .indicator-list { padding-left: 1.25rem; list-style: disc; line-height: 1.8; margin-bottom: 1.5rem; }
+  .process-contact { padding-block: 3rem 5rem; text-align: center; }
+  .process-contact h2, .process-contact p { margin-inline: auto; max-width: 65ch; }
+  .btn { white-space: normal; text-align: center; }
+  @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .split { grid-template-columns: 1fr; gap: .5rem; } }
+  @media (max-width: 640px) { .process-grid { grid-template-columns: 1fr; } }
+</style>

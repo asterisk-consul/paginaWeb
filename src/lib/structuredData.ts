@@ -49,7 +49,7 @@ export function structuredData(canonical: string, title: string, article?: Artic
     },
   ];
 
-  if (pathname === '/' || pathname === '/service/') {
+  if (pathname === '/' || pathname === '/service/' || pathname === '/consultoria-de-procesos/') {
     graph.push({
       '@type': 'Organization', '@id': partnerId,
       name: 'Simpla Gestión', url: 'https://simplagestion.com.ar/',
@@ -64,10 +64,15 @@ export function structuredData(canonical: string, title: string, article?: Artic
       ['ia', 'Inteligencia artificial aplicada a la gestión', 'Conexión de agentes de IA para consultar información y ejecutar tareas habilitadas.'],
     ];
     for (const [key, name, description] of services) {
+      if (pathname === '/consultoria-de-procesos/' && key !== 'procesos') continue;
       graph.push({
         '@type': 'Service', '@id': url(`/service/#${key}`),
         name, serviceType: name, description,
-        url: url(key === 'ia' ? '/' : '/service/'),
+        url: url(key === 'procesos' ? '/consultoria-de-procesos/' : key === 'ia' ? '/' : '/service/'),
+        ...(key === 'procesos' ? {
+          areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'Place', name: 'Latinoamérica' }],
+          audience: { '@type': 'BusinessAudience', audienceType: 'Pequeñas y medianas empresas' },
+        } : {}),
         provider: key === 'procesos' ? [ref(organizationId), ref(partnerId)] : ref(organizationId),
       });
     }
@@ -83,8 +88,9 @@ export function structuredData(canonical: string, title: string, article?: Artic
   }
 
   if (pathname !== '/') {
-    const labels: Record<string, string> = { '/about/': 'Nosotros', '/service/': 'Servicios', '/blog/': 'Blog' };
+    const labels: Record<string, string> = { '/about/': 'Nosotros', '/service/': 'Servicios', '/blog/': 'Blog', '/consultoria-de-procesos/': 'Consultoría de procesos' };
     const crumbs = [{ name: 'Inicio', item: url('/') }];
+    if (pathname === '/consultoria-de-procesos/') crumbs.push({ name: 'Servicios', item: url('/service/') });
     if (article) crumbs.push({ name: 'Blog', item: url('/blog/') });
     crumbs.push({ name: article?.title.trim() || labels[pathname] || title, item: canonical });
     graph.push({

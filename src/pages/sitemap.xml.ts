@@ -7,6 +7,7 @@ const staticPages = [
   "/",
   "/about/",
   "/service/",
+  "/consultoria-de-procesos/",
   "/blog/",
 ];
 
